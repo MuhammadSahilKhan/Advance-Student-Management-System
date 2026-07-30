@@ -47,6 +47,7 @@ while(True):
     print("10. Statistics")
     print("11 Exit")
 
+<<<<<<< HEAD
 
     choice = int(input("Enter Your Choice: "))
 
@@ -87,3 +88,34 @@ while(True):
 
         case _:
             print("Invalid Input")
+=======
+    case 3:
+        Search_Student()
+        
+    case 4:
+        Update_Student()
+        
+    case 5:
+        Delete_Student()
+        
+    case 6:
+        Calculate_Grade()
+        
+    case 7:
+        Attendence()
+        
+    case 8:
+        Save_Data()
+        
+    case 9:
+        Load_Data()
+        
+    case 10:
+        Statistics()
+        
+    case 11:
+        print("Thanks For Using Us")
+        
+    case _:
+        print("Invalid Input")
+>>>>>>> 7d8328d59026789bc605d782ef35088e82e14ac0
