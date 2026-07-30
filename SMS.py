@@ -34,11 +34,13 @@ class Student:
         else:
             return "Fail"
 
+
     def Attendence(self):
         if self.attendance >= 75:
             return "Eligible"
         else:
             return "Not Eligible"
+
 
     def Update_Student(self, name, father_name, age, semester, cgpa, attendance, location):
         self.name = name
@@ -48,6 +50,7 @@ class Student:
         self.cgpa = cgpa
         self.attendance = attendance
         self.location = location
+
 
     def to_dict(self):
 
@@ -61,6 +64,7 @@ class Student:
             "Attendance": self.attendance,
             "Location": self.location
         }
+
 
     def __str__(self):
 
@@ -85,6 +89,7 @@ class StudentManagementSystem:
         self.username = "Admin"
         self.password = "Admin123"
 
+
     def login(self):
         attempts = 3
         
@@ -103,9 +108,11 @@ class StudentManagementSystem:
         print("\nToo Many Attempt")
         return False
 
+
     def menu(self):
         while(True):
-        
+
+            print("")
             print(" =================================")
             print("|   Student Management System     |")
             print(" =================================\n")
@@ -167,8 +174,6 @@ class StudentManagementSystem:
                 print("Please enter numbers only.")
 
 
-
-
     def run(self):
 
         if self.login():
@@ -217,7 +222,6 @@ class StudentManagementSystem:
         print(f"Total Students: {Student.total_students}")
 
 
-        
     def View_Student(self):
 
         print("\n========== Student Records ==========\n")
@@ -229,7 +233,6 @@ class StudentManagementSystem:
         for student in self.students.values():
             print(student)
             print("-" * 40)
-
 
 
     def Search_Student(self):
@@ -245,27 +248,197 @@ class StudentManagementSystem:
             print("Student Not Found!")
 
 
-
     def Update_Student(self):
-        pass
+
+        roll_no = input("Enter Roll Number to Update: ")
+
+        if roll_no not in self.students:
+            print("Student Not Found!")
+            return
+
+        student = self.students[roll_no]
+
+        print("\nEnter New Details\n")
+
+        try:
+            name = input("Enter Name: ")
+            father_name = input("Enter Father Name: ")
+            age = int(input("Enter Age: "))
+            semester = input("Enter Semester: ")
+            cgpa = float(input("Enter CGPA: "))
+            attendance = float(input("Enter Attendance (%): "))
+            location = input("Enter Location: ")
+
+        except ValueError:
+            print("Invalid Input!")
+            return
+
+        student.Update_Student(
+            name,
+            father_name,
+            age,
+            semester,
+            cgpa,
+            attendance,
+            location
+        )
+
+        print("\nStudent Updated Successfully!")
+
 
     def Delete_Student(self):
-        pass
 
+        print("\n========== Delete Student ==========\n")
+
+        roll_no = input("Enter Roll Number to Delete: ")
+
+        if roll_no in self.students:
+
+            del self.students[roll_no]
+
+            Student.total_students -= 1
+
+            print("\nStudent Deleted Successfully!")
+
+        else:
+            print("\nStudent Not Found!")
+
+        
     def Calculate_Grade(self):
-        pass
+
+        roll_no = input("Enter Roll Number: ")
+
+        if roll_no in self.students:
+
+            student = self.students[roll_no]
+
+            print(f"Grade: {student.Calculate_Grade()}")
+
+        else:
+            print("Student Not Found!")
+
 
     def Attendence(self):
-        pass
+
+        roll_no = input("Enter Roll Number: ")
+
+        if roll_no in self.students:
+
+            student = self.students[roll_no]
+
+            print(f"Attendance: {student.attendance}%")
+            print(f"Status: {student.Attendence()}")
+
+        else:
+            print("Student Not Found!")
+
 
     def Save_Data(self):
-        pass
+
+        filename = "students.csv"
+
+        with open(filename, "w", newline="") as file:
+
+            writer = csv.DictWriter(
+                file,
+                fieldnames=[
+                    "Name",
+                    "Father Name",
+                    "Age",
+                    "Roll No",
+                    "Semester",
+                    "CGPA",
+                    "Attendance",
+                    "Location"
+                ]
+            )
+
+            writer.writeheader()
+
+            for student in self.students.values():
+
+                writer.writerow(student.to_dict())
+
+
+        print("\nData Saved Successfully!")
+
 
     def Load_Data(self):
-        pass
+
+        filename = "students.csv"
+
+        self.students.clear()
+        Student.total_students = 0
+
+        try:
+            with open(filename, "r") as file:
+                reader = csv.DictReader(file)
+
+                for row in reader:
+
+                    student = Student(
+                        row["Name"],
+                        row["Father Name"],
+                        int(row["Age"]),
+                        row["Roll No"],
+                        row["Semester"],
+                        float(row["CGPA"]),
+                        float(row["Attendance"]),
+                        row["Location"]
+                    )
+
+                    self.students[row["Roll No"]] = student
+
+            print("\nData Loaded Successfully!")
+
+        except FileNotFoundError:
+            print("\nNo Previous Data Found!")
+
 
     def Statistics(self):
-        pass
+
+        print("\n========== Statistics ==========\n")
+
+
+        if len(self.students) == 0:
+
+            print("No Student Record Available!")
+            return
+
+
+        total = len(self.students)
+
+
+        total_cgpa = 0
+
+        highest = 0
+
+        lowest = 4
+
+
+        for student in self.students.values():
+
+            total_cgpa += student.cgpa
+
+
+            if student.cgpa > highest:
+                highest = student.cgpa
+
+
+            if student.cgpa < lowest:
+                lowest = student.cgpa
+
+
+
+        average = total_cgpa / total
+
+
+        print(f"Total Students : {total}")
+        print(f"Average CGPA   : {average:.2f}")
+        print(f"Highest CGPA   : {highest}")
+        print(f"Lowest CGPA    : {lowest}")
+
+
 
 def main():
     sms = StudentManagementSystem()
