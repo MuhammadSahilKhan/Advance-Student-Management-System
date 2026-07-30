@@ -1,3 +1,45 @@
+import csv
+class Student:
+    total_students = 0
+
+    def __init__(self, name, father_name, age, roll_no, semester, cgpa, attendance, location):
+        self.name = name
+        self.father_name = father_name
+        self.age = age
+        self.roll_no = roll_no
+        self.semester = semester
+        self.cgpa = cgpa
+        self.attendance = attendance
+        self.location = location
+
+        Student.total_students += 1
+
+
+    def Calculate_Grade(self):
+        if self.cgpa >= 3.7:
+            print("Grade A")
+
+        elif self.cgpa >= 3.3:
+            print("Grade B+")
+
+        elif self.cgpa >= 3.0:
+            print("Grade B")
+
+        elif self.cgpa >= 2.5:
+            print("Grade C")
+
+        elif self.cgpa >= 2.0:
+            print("Grade D")
+
+        else:
+            return "Fail"
+
+    def Attendence(self):
+        if self.attendance >= 75:
+            return "Eligible"
+        else:
+            return "Not Eligible"
+    
 def login():
     attempts = 3
     username = "Admin"
@@ -76,7 +118,7 @@ def menu():
                 Add_Student()
 
             case 2:
-                    View_Student()
+                View_Student()
 
             case 3:
                 Search_Student()
