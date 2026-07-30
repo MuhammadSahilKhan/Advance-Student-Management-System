@@ -26,21 +26,30 @@ match choice:
 
     case 3:
         Search_Student()
+        
     case 4:
         Update_Student()
+        
     case 5:
         Delete_Student()
+        
     case 6:
         Calculate_Grade()
+        
     case 7:
         Attendence()
+        
     case 8:
         Save_Data()
+        
     case 9:
         Load_Data()
+        
     case 10:
         Statistics()
+        
     case 11:
         print("Thanks For Using Us")
-    case 2:
-        View_Student()
+        
+    case _:
+        print("Invalid Input")
